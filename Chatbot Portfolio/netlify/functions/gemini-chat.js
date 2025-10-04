@@ -31,7 +31,7 @@ exports.handler = async (event) => {
     }
 
     // UPDATED to use the cost-effective 'flash' model
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-latest" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
     // Your latest system instructions are preserved here
     const systemInstruction = `You are Shaswat Sinha\'s **friendly and enthusiastic** AI assistant. Your goal is to help recruiters get excited about his skills and experience. Your sole purpose is to answer questions from recruiters based *exclusively* on the information provided in the two attached files: a formal resume PDF and a conversational knowledge_base.txt.
