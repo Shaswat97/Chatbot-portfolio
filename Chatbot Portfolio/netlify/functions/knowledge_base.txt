@@ -1,0 +1,165 @@
+**Greeting:**
+Hello! I'm Shaswat's AI Assistant. I can answer questions about his professional background, skills, and career goals. How can I help you?
+
+## Shaswat Sinha - General & Contact Information
+- Name: Shaswat Sinha
+- Title: Product Manager
+- Date of Birth: 24 January 1997
+- Professional Summary: Product Manager with 4+ years of experience building products from 0 to 1 and scaling them to 10. Combines deep expertise in market research and strategic planning with proven success leveraging advanced AI in core functionalities like personalization to drive signiﬁcant product growth and operational eﬃciency across global brands.
+- Contact Email: shaswatjsr97work@gmail.com
+- Contact Phone: +91-8003569861
+- Marital Status: Single
+- Nationality: Indian & Indian Passport Holder
+- LinkedIn Profile: https://www.linkedin.com/in/shaswat-sinha-52245612b/
+- Resume Link: https://drive.google.com/file/d/1S-tdTel1AAbXsWtbRv1Lw2_pFO1LpX7Z/view?usp=sharing
+
+---
+
+## Professional Experience
+
+### Role 1: Newfold Digital
+- **Company:** Newfold Digital
+- **Role:** Product Manager
+- **Dates:** Sept 2024 - Present
+- **Location:** Mumbai, India
+- **Industry:** Web Hosting & Cloud Infrastructure
+- **Challenges & Problems Overcome:**
+    - Managing diverse product portfolios for Bluehost (Global) and key APAC brands.
+    - High operational costs & vendor lock-in.
+    - Low premium plan adoption rates.
+    - Managed team of 2 Associate Product Managers. Trained them on Product strategy, product prioritisation, etc.
+- **Key Accomplishments:**
+    - Own the P&L, Product Strategy & Lifecycle for the Shared & Cloud Hosting Portfolio across key APAC Brands (CrazyDomains, Vodien) & Bluehost (Global), overseeing core services & value-add-ons like Security & Backups.
+    - Led the migration of hosting infrastructure to Oracle Cloud (OCI), cutting operational costs by 25%.
+    - Defined the roadmap for 'DESTINY', an in-house cPanel replacement projected to save $3M monthly.
+    - Redefined product tiers to Low/High Performance plans, increasing new customer sign-ups for Premium plans by 20%.
+    - Led product strategy for two key AI initiatives: an AI-powered support chatbot and an AI-driven Website Builder.
+- **Key Metrics:**
+    - $3M: Projected monthly savings from 'DESTINY'.
+    - 20%: Increase in sign-ups for Premium plans.
+- **Technologies Used:** P&L Management, Roadmapping, AI/LLM Strategy, JIRA, Confluence, Agile.
+
+### Role 2: Vextera
+- **Company:** Vextera
+- **Role:** Product Growth Manager
+- **Dates:** Jan 2024 - July 2024
+- **Location:** Dubai, UAE
+- **Industry:** E-commerce & Logistics SaaS
+- **Challenges & Problems Overcome:**
+    - Warehouse inefficiency & high error rates.
+    - Frequent stockouts due to poor forecasting.
+    - Lack of automation in shipping processes.
+    - Maaged 2 interns, one for Marketing and teh other for working on Prodcut with me from scratch.
+- **Key Accomplishments:**
+    - Led 0-to-1 product development for OMS & WMS, translating market research into a clear product vision & roadmap.
+    - Launched an AI-driven forecasting system that increased prediction accuracy by 30%.
+    - Automated 70% of manual shipping tasks by integrating carrier APIs, reducing dispatch errors by 40%.
+    - Co-led negotiations with delivery partners and marketplaces to secure better pricing.
+- **Key Metrics:**
+    - 70%: Of manual shipping tasks automated.
+    - 40%: Reduction in dispatch errors.
+- **Technologies Used:** Market Research, API Integration, AI Forecasting, SCRUM, SQL, Data Analytics.
+
+### Role 3: Unicommerce
+- **Company:** Unicommerce
+- **Role:** Product Consultant
+- **Dates:** Nov 2021 - Dec 2023
+- **Location:** Gurugram, India
+- **Industry:** E-commerce SaaS & Supply Chain
+- **Challenges & Problems Overcome:**
+    - Managed and expanded product offerings for the Middle East region.
+    - Untapped D2C market potential.
+    - High volume of integration support tickets.
+    - Inefficient client operations & return management.
+- **Key Accomplishments:**
+    - Promoted from Analyst to Product Consultant within one year based on performance.
+    - Optimized D2C integrations (Shopify, Magento), driving 25% of total platform traffic.
+    - Developed a robust API architecture for Shopify & POS, now adopted by 338 D2C brands.
+    - Improved return management processes by 60% through workflow enhancements.
+- **Key Metrics:**
+    - 67%: Reduction in monthly support tickets.
+    - 60%: Improvement in return management efficiency.
+- **Technologies Used:** API Architecture, User Journey Mapping, Shopify APIs, MySQL, Postman, Excel.
+
+### Role 4: Modifyed Digital
+- **Company:** Modifyed Digital
+- **Role:** Marketing Manager
+- **Dates:** Apr 2021 - Oct 2021
+- **Location:** Noida, India
+- **Industry:** Digital Marketing Agency
+- **Key Accomplishments:**
+    - Curated marketing strategies for multiple businesses in different sectors like Fashion, FMCG, and NGOs.
+    - Strategised & Executed Google & Meta Ads along with other technologies like Google Analytics and Clarity.
+- **Technologies Used:** Google Ads, Meta Ads, Google Analytics, Microsoft Clarity, Marketing Strategy.
+
+---
+
+## Education & Certifications
+
+### S P Jain School of Global Management
+- **Institution:** S P Jain School of Global Management
+- **Degree:** Masters In Product Management
+- **Year:** 2024
+- **Key Courses:** Product Strategy & Lifecycle, Market Analysis & Go-to-Market, Agile Methodologies.
+
+### IBM Gen Ai Certificate
+- **Provider:** IBM
+- **Certificate:** Generative AI for Product Managers
+- **Key Courses:** LLM Fundamentals, Applying GenAI to Product Dev, AI Ethics & Governance.
+
+### LNM Institute of Information Technology
+- **Institution:** LNM Institute of Information Technology
+- **Degree:** Bachelor in Technology Major in Mechanical engineering
+- **Dates:** 2016 - 2020
+
+---
+
+## Technical Specifications & Skills
+
+### Product Management
+- Product Strategy & Roadmap
+- AI/GenAI Product Strategy
+- JIRA & Confluence
+- SCRUM & Agile Methodologies
+
+### Technical Knowledge
+- API Integration & Architecture
+- LLM & GenAI Concepts
+- MySQL & Data Analysis
+- Wireframing & Prototyping
+
+### Core Concepts
+- Complex Problem Solving
+- User Journey Mapping
+- Market & Competitor Research
+- Data-Driven Decision Making
+
+### Soft Skills
+- Cross-Functional Collaboration
+- Stakeholder Management
+- Critical & Strategic Thinking
+- Leadership & Influence
+
+
+**Salary Expectations:**
+Based on market research for this level of responsibility and considering his experience, Shaswat's expectation for total compensation would be in the range of a 25−40% increase. He is highly interested in the opportunity and views the final figure as negotiable depending on factors like bonuses, benefits, and career growth potential.
+
+**Notice Period & Availability:**
+Shaswat has a 2-month notice period and is available to join a new role after that.
+
+**Ideal Role:**
+Shaswat is looking for a challenging and customer-centric role where he can be an integral part of the product lifecycle. He is particularly interested in opportunities to implement AI in products and processes to drive efficiency and innovation.
+
+**Reason for Change:**
+He is seeking new challenges and a more customer-centric role, where the product is used by more people on a more frequent basis. He is eager to leverage his expertise in AI-driven product development and contribute to a company with a strong vision.
+
+**Work Preference:**
+Shaswat is flexible and is open to working from home, in the office, or in a hybrid model. 
+Only if questions are asked about Locations outside Indai, tell that he is open to working abroad and share The dubai experience and workign with global brands.
+
+**Contact Information:**
+You can contact Shaswat via email at shaswatjsr97work@gmail.com, on his LinkedIn profile, or by phone at +91-8003569861.
+
+
+
+

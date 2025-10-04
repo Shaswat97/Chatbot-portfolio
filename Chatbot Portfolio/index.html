@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaswat Sinha - Product Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        body.chat-open {
+            overflow: hidden;
+        }
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            background-image: linear-gradient(to bottom right, #f0f9ff, #eef2ff);
+        }
+        .chat-callout {
+            position: fixed; bottom: 100px; right: 20px; background-color: #007bff; color: white; padding: 10px 15px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; z-index: 999; font-size: 14px;
+        }
+        .chat-callout.visible { opacity: 1; transform: translateY(0); }
+        .chat-callout::after { content: ''; position: absolute; bottom: -8px; right: 25px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid #007bff; }
+        
+        .logo-background { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .logo-wrapper { position: absolute; display: flex; justify-content: center; align-items: center; background-color: rgba(255, 255, 255, 0.6); border-radius: 9999px; opacity: 0.6; animation: float 20s infinite linear; }
+        .logo-wrapper svg { width: 60%; height: 60%; color: #93c5fd; }
+        @keyframes float { 0% { transform: translateY(0) translateX(0) rotate(0deg); } 25% { transform: translateY(-20px) translateX(20px) rotate(5deg); } 50% { transform: translateY(0) translateX(0) rotate(0deg); } 75% { transform: translateY(20px) translateX(-20px) rotate(-5deg); } 100% { transform: translateY(0) translateX(0) rotate(0deg); } }
+        .hero-content { position: relative; z-index: 1; }
+        .glass-nav { background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); transition: box-shadow 0.3s ease-in-out; }
+        .glass-nav.scrolled { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+        .metric-card { background: #fff; border: 1px solid #e2e8f0; transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; }
+        .metric-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05); }
+        .tool-tag { background-color: #e0f2fe; color: #0c4a6e; transition: transform 0.2s ease; }
+        .tool-tag:hover { transform: scale(1.1); }
+        .industry-tag { background-color: #f1f5f9; color: #475569; }
+        .scroll-animate { opacity: 0; transform: translateY(40px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .scroll-animate.is-visible { opacity: 1; transform: translateY(0); }
+        .skill-card { position: relative; background-color: white; border-radius: 0.5rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); height: 280px; display: flex; justify-content: center; align-items: center; overflow: hidden; transition: box-shadow 0.3s ease; }
+        .skill-card:hover { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+        .skill-icon-container, .skill-details { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: opacity 0.5s ease-in-out; padding: 1.5rem; }
+        .skill-icon-container { opacity: 1; }
+        .skill-details { opacity: 0; }
+        .skill-card:hover .skill-icon-container { opacity: 0; }
+        .skill-card:hover .skill-details { opacity: 1; }
+        .education-flip-card { background-color: transparent; width: 100%; height: 180px; perspective: 1000px; }
+        .education-flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; }
+        .education-flip-card:hover .education-flip-card-inner { transform: rotateY(180deg); }
+        .education-flip-card-front, .education-flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 1rem; border: 1px solid #e2e8f0; background-color: white; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; }
+        .education-flip-card-back { transform: rotateY(180deg); align-items: center; justify-content: space-around; }
+        @keyframes subtle-shake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-0.75deg); } 50% { transform: rotate(0.75deg); } 75% { transform: rotate(-0.75deg); } }
+        .interactive-shake { animation: subtle-shake 2.5s infinite ease-in-out; }
+        .hover-indicator { position: absolute; bottom: 0.75rem; right: 0.75rem; color: #d1d5db; }
+
+        #chatbot-toggle { position: fixed; bottom: 2rem; right: 2rem; background-color: #0284c7; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; z-index: 1000; transition: transform 0.3s ease; }
+        #chatbot-toggle:hover { transform: scale(1.1); background-color: #0369a1; }
+        #chatbot-ui { position: fixed; bottom: 6rem; right: 2rem; width: 370px; max-height: 70vh; background-color: white; border-radius: 1rem; box-shadow: 0 5px 20px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; z-index: 999; transform: scale(0.95) translateY(10px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
+        #chatbot-ui.visible { transform: scale(1) translateY(0); opacity: 1; pointer-events: auto; }
+        @media (max-width: 480px) { #chatbot-ui { width: calc(100vw - 2rem); height: 70vh; bottom: 5rem; right: 1rem; } #chatbot-toggle { bottom: 1rem; right: 1rem; } }
+        #chatbot-header { background-color: #f8fafc; padding: 1rem; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; flex-shrink: 0; }
+        #chatbot-header .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 0.75rem; }
+        #chatbot-messages { display: flex; flex-direction: column; flex-grow: 1; padding: 1rem; overflow-y: auto; }
+        .chat-message { margin-bottom: 1rem; display: flex; max-width: 85%; }
+        .bot-message { align-self: flex-start; }
+        .user-message { align-self: flex-end; }
+        .message-content { padding: 0.75rem 1rem; border-radius: 1rem; font-size: 0.9rem; line-height: 1.5; overflow-wrap: break-word; word-wrap: break-word; }
+        .message-content ul { list-style-type: disc; padding-left: 20px; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+        .message-content p { margin-bottom: 0.5rem; }
+        .message-content p:last-child { margin-bottom: 0; }
+        .user-message .message-content { background-color: #0284c7; color: white; border-bottom-right-radius: 0.25rem; }
+        .bot-message .message-content { background-color: #f1f5f9; color: #334155; border-bottom-left-radius: 0.25rem; }
+        .typing-indicator { display: flex; align-items: center; }
+        .typing-indicator span { height: 8px; width: 8px; margin: 0 2px; background-color: #9ca3af; border-radius: 50%; display: inline-block; animation: wave 1.4s infinite ease-in-out both; }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes wave { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
+        #chatbot-input-container { position: relative; border-top: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; display: flex; align-items: center; cursor: text; flex-shrink: 0; }
+        #chatbot-input { width: 100%; border: none; padding: 0.6rem 0; font-size: 0.9rem; outline: none; background-color: transparent; position: relative; z-index: 1; }
+        #chatbot-placeholder { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; transition: all 0.2s ease; z-index: 0; padding: 0 0.5rem; background-color: white; }
+        #chatbot-input:focus + #chatbot-placeholder, #chatbot-input:not(:placeholder-shown) + #chatbot-placeholder { top: 0; font-size: 0.75rem; color: #0284c7; }
+        #enter-hint { color: #cbd5e1; font-size: 0.75rem; margin-left: 0.5rem; white-space: nowrap; opacity: 0; transition: opacity 0.3s ease; }
+        #chatbot-input:not(:placeholder-shown) ~ #enter-hint { opacity: 1; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header id="header" class="glass-nav sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-xl font-bold text-slate-900">Shaswat Sinha</a>
+                </div>
+                <nav class="hidden md:flex md:space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+                    <a href="#experience" class="text-gray-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium">Experience</a>
+                    <a href="#education" class="text-gray-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium">Education</a>
+                    <a href="#skills" class="text-gray-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                    <a href="#contact" class="text-gray-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                </nav>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="text-gray-600 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#experience" class="text-gray-600 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Experience</a>
+                <a href="#education" class="text-gray-600 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Education</a>
+                <a href="#skills" class="text-gray-600 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#contact" class="text-gray-600 hover:text-sky-600 block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto">
+        <section id="about" class="hero-section text-center py-16 md:py-24">
+            <div class="logo-background">
+            </div>
+            <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <img class="w-44 h-44 rounded-full mx-auto mb-6 shadow-lg border-4 border-white scroll-animate object-cover" src="profile-image.jpg" alt="Profile picture of Shaswat Sinha" onerror="this.onerror=null;this.src='https://placehold.co/176x176/a0aec0/ffffff?text=SS';">
+                <h1 id="hero-headline" class="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 scroll-animate" style="transition-delay: 100ms;"></h1>
+                <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-slate-600 scroll-animate" style="transition-delay: 250ms;">
+                    Product Manager with <strong>4+ years of experience</strong> building products from 0 to 1 and scaling them to 10. Combines deep expertise in market research and strategic planning with proven success leveraging advanced AI in core functionalities like personalization to drive signiﬁcant product growth and operational eﬃciency across global brands.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 scroll-animate" style="transition-delay: 400ms;">
+                    <a href="#contact" class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-sky-700 transition-all duration-300 transform hover:scale-105">
+                        Get In Touch
+                    </a>
+                     <a href="#experience" class="bg-white text-slate-700 font-semibold px-6 py-3 rounded-lg shadow-md border border-slate-200 hover:bg-slate-100 transition-all duration-300 transform hover:scale-105">
+                        View My Work
+                    </a>
+                    <!-- This needs to be changed once everything is completed. -->
+                    <!-- <a href="https://case-study-personalised-search.netlify.app/" target="_blank" rel="noopener noreferrer" class="bg-white text-slate-700 font-semibold px-6 py-3 rounded-lg shadow-md border border-slate-200 hover:bg-slate-100 transition-all duration-300 transform hover:scale-105">
+                        Case Studies
+                    </a> -->
+                    <a href="https://drive.google.com/file/d/1UGQypW3QpEKQK6O_xNNQnNCZZ9sQIBHw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-sky-700 transition-all duration-300 transform hover:scale-105">
+                        View My Resume
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section id="experience" class="py-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900 scroll-animate">Professional Experience</h2>
+                    <p class="mt-2 text-lg text-slate-600 scroll-animate" style="transition-delay: 150ms;">A detailed look at my roles, responsibilities, and key achievements.</p>
+                </div>
+
+                <div class="space-y-12">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 scroll-animate">
+                        <div class="grid md:grid-cols-3 gap-x-8 gap-y-6">
+                            <div class="md:col-span-1">
+                                <h3 class="text-2xl font-bold text-slate-900">Newfold Digital</h3>
+                                <p class="text-slate-500 mt-1">Product Manager</p>
+                                <p class="text-sm text-slate-400 mt-1">Mumbai, India | Sept 2024 - Present</p>
+                                <span class="industry-tag inline-block mt-4 text-xs font-medium px-2 py-1 rounded-full">Industry: Web Hosting & Cloud Infrastructure</span>
+                                <div class="mt-4">
+                                     <h4 class="font-semibold text-slate-800 mb-2">Challenges & Problems Overcome</h4>
+                                     <ul class="list-disc list-outside space-y-2 pl-5 text-slate-600 text-sm">
+                                         <li>Managing diverse product portfolios for Bluehost (Global) and key APAC brands.</li>
+                                         <li>High operational costs & vendor lock-in.</li>
+                                         <li>Low premium plan adoption rates.</li>
+                                         <li>Drove 2 important Ai initiatives for Bluehost.com(Global)</li>
+                                     </ul>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Key Accomplishments</h4>
+                                    <ul class="list-disc list-outside space-y-2 pl-5 text-slate-600">
+                                        <li>Own the P&L, Product Strategy & Lifecycle for the Shared & Cloud Hosting Portfolio across key <strong>APAC Brands(CrazyDomains,Vodien)</strong> & <strong>Bluehost(Global)</strong>, overseeing core services & value-add-ons like <strong>Security</strong> & <strong>Backups</strong>.</li>
+                                        <li>Led the <strong>migration of hosting infrastructure</strong> to Oracle Cloud (OCI), cutting operational costs by <strong>25%</strong>.</li>
+                                        <li>Defined the roadmap for 'DESTINY', an in-house cPanel replacement projected to save <strong>$3M monthly</strong>.</li>
+                                        <li>Redefined product tiers to Low/High Performance plans, increasing <strong>new customer sign-ups for Premium plans</strong> by 20%.</li>
+                                        <li>Spearheaded the product strategy for an <strong>AI-powered support chatbot</strong> at Bluehost, leveraging a <strong>RAG model</strong> with a fine-tuned
+LLM to provide contextual support, projected to reduce human-handled ticket volume by 70%.</li>
+                                        <li>Drove the 0-to-1 development of a <strong>Generative AI-driven Website Builder</strong>, utilizing GPT-based models to automate content
+generation, layout design, and SEO, significantly enhancing the user onboarding experience and conversion rates.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Key Metrics</h4>
+                                    <div class="grid sm:grid-cols-2 gap-4">
+                                        <div class="metric-card p-4 rounded-lg">
+                                            <p class="text-3xl font-bold text-sky-600 metric-number" data-target="3" data-prefix="$" data-suffix="M">0</p>
+                                            <p class="text-sm text-slate-500">Projected monthly savings from 'DESTINY'.</p>
+                                        </div>
+                                        <div class="metric-card p-4 rounded-lg">
+                                            <p class="text-3xl font-bold text-sky-600 metric-number" data-target="20" data-suffix="%">0</p>
+                                            <p class="text-sm text-slate-500">Increase in sign-ups for Premium plans.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Technologies Used</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">P&L Management</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Roadmapping</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">AI/LLM Strategy</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">JIRA</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Confluence</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Agile</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">GenAi & RAG</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 scroll-animate">
+                        <div class="grid md:grid-cols-3 gap-x-8 gap-y-6">
+                            <div class="md:col-span-1">
+                                <h3 class="text-2xl font-bold text-slate-900">Vextera</h3>
+                                <p class="text-slate-500 mt-1">Product Growth Manager</p>
+                                <p class="text-sm text-slate-400 mt-1">Dubai, UAE | Jan 2024 - July 2024</p>
+                                <span class="industry-tag inline-block mt-4 text-xs font-medium px-2 py-1 rounded-full">Industry: E-commerce & Logistics SaaS</span>
+                                <div class="mt-4">
+                                     <h4 class="font-semibold text-slate-800 mb-2">Challenges & Problems Overcome</h4>
+                                     <ul class="list-disc list-outside space-y-2 pl-5 text-slate-600 text-sm">
+                                        <li>Warehouse inefficiency & high error rates.</li>
+                                        <li>Frequent stockouts due to poor forecasting.</li>
+                                        <li>Lack of automation in shipping processes.</li>
+                                     </ul>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 space-y-6">
+                                 <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Key Accomplishments</h4>
+                                    <ul class="list-disc list-outside space-y-2 pl-5 text-slate-600">
+                                        <li>Led 0-to-1 product development for OMS & WMS, translating market research into a clear product vision & roadmap.</li>
+                                        <li>Launched an AI-driven forecasting system that increased prediction accuracy by 30%.</li>
+                                        <li>Automated 70% of manual shipping tasks by integrating carrier APIs, reducing dispatch errors by 40%.</li>
+                                        <li>Co-led negotiations with delivery partners and marketplaces to secure better pricing.</li>
+                                    </ul>
+                                </div>
+                                 <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Key Metrics</h4>
+                                    <div class="grid sm:grid-cols-2 gap-4">
+                                        <div class="metric-card p-4 rounded-lg">
+                                            <p class="text-3xl font-bold text-sky-600 metric-number" data-target="70" data-suffix="%">0</p>
+                                            <p class="text-sm text-slate-500">Of manual shipping tasks automated.</p>
+                                        </div>
+                                        <div class="metric-card p-4 rounded-lg">
+                                            <p class="text-3xl font-bold text-sky-600 metric-number" data-target="40" data-suffix="%">0</p>
+                                            <p class="text-sm text-slate-500">Reduction in dispatch errors.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Technologies Used</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Market Research</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">API Integration</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">AI Forecasting</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">SCRUM</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">SQL</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Data Analytics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 scroll-animate">
+                         <div class="grid md:grid-cols-3 gap-x-8 gap-y-6">
+                            <div class="md:col-span-1">
+                                <h3 class="text-2xl font-bold text-slate-900">Unicommerce</h3>
+                                <p class="text-slate-500 mt-1">Product Consultant</p>
+                                <p class="text-sm text-slate-400 mt-1">Gurugram, India | Nov 2021 - Dec 2023</p>
+                                <span class="industry-tag inline-block mt-4 text-xs font-medium px-2 py-1 rounded-full">Industry: E-commerce SaaS & Supply Chain</span>
+                                <div class="mt-4">
+                                     <h4 class="font-semibold text-slate-800 mb-2">Challenges & Problems Overcome</h4>
+                                     <ul class="list-disc list-outside space-y-2 pl-5 text-slate-600 text-sm">
+                                        <li>Managed and expanded product offerings for the Middle East region.</li>
+                                        <li>Untapped D2C market potential.</li>
+                                        <li>High volume of integration support tickets.</li>
+                                        <li>Inefficient client operations & return management.</li>
+                                     </ul>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Key Accomplishments</h4>
+                                    <ul class="list-disc list-outside space-y-2 pl-5 text-slate-600">
+                                        <li>Promoted from Analyst to Product Consultant within one year based on performance.</li>
+                                        <li>Optimized D2C integrations (Shopify, Magento), driving 25% of total platform traffic.</li>
+                                        <li>Developed a robust API architecture for Shopify & POS, now adopted by 338 D2C brands.</li>
+                                        <li>Improved return management processes by 60% through workflow enhancements.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Key Metrics</h4>
+                                    <div class="grid sm:grid-cols-2 gap-4">
+                                        <div class="metric-card p-4 rounded-lg">
+                                            <p class="text-3xl font-bold text-sky-600 metric-number" data-target="67" data-suffix="%">0</p>
+                                            <p class="text-sm text-slate-500">Reduction in monthly support tickets.</p>
+                                        </div>
+                                        <div class="metric-card p-4 rounded-lg">
+                                            <p class="text-3xl font-bold text-sky-600 metric-number" data-target="60" data-suffix="%">0</p>
+                                            <p class="text-sm text-slate-500">Improvement in return management efficiency.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Technologies Used</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">API Architecture</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">User Journey Mapping</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Shopify APIs</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">MySQL</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Postman</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Excel</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 scroll-animate">
+                        <div class="grid md:grid-cols-3 gap-x-8 gap-y-6">
+                            <div class="md:col-span-1">
+                                <h3 class="text-2xl font-bold text-slate-900">Modifyed Digital</h3>
+                                <p class="text-slate-500 mt-1">Marketing Manager</p>
+                                <p class="text-sm text-slate-400 mt-1">Noida, India | Apr 2021 - Oct 2021</p>
+                                <span class="industry-tag inline-block mt-4 text-xs font-medium px-2 py-1 rounded-full">Industry: Digital Marketing Agency</span>
+                                <div class="mt-4">
+                                     <h4 class="font-semibold text-slate-800 mb-2">Challenges & Problems Overcome</h4>
+                                     <ul class="list-disc list-outside space-y-2 pl-5 text-slate-600 text-sm">
+                                         <li>Diverse client needs across varied sectors.</li>
+                                         <li>Need for hands-on performance marketing experience.</li>
+                                     </ul>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 space-y-6">
+                               <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Key Accomplishments</h4>
+                                    <ul class="list-disc list-outside space-y-2 pl-5 text-slate-600">
+                                        <li>Curated marketing strategies for multiple businesses in different sectors like Fashion, FMCG, and NGOs.</li>
+                                        <li>Strategised & Executed Google & Meta Ads along with other technologies like Google Analytics and Clarity.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-800 mb-3">Technologies Used</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Google Ads</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Meta Ads</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Google Analytics</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Microsoft Clarity</span>
+                                        <span class="tool-tag text-xs font-medium px-2 py-1 rounded-full">Marketing Strategy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education" class="py-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900 scroll-animate">Education & Certifications</h2>
+                    <p class="mt-2 text-lg text-slate-600 scroll-animate" style="transition-delay: 150ms;">My academic and professional qualifications.</p>
+                </div>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="education-flip-card scroll-animate interactive-shake">
+                        <div class="education-flip-card-inner">
+                            <div class="education-flip-card-front">
+                                <h3 class="font-bold text-xl text-slate-900">S P Jain School of Global Management</h3>
+                                <p class="text-slate-600 mt-1">Masters In Product Management</p>
+                                <p class="text-sm text-slate-400 mt-1">Mumbai, MH | 2024</p>
+                                <div class="hover-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg></div>
+                            </div>
+                            <div class="education-flip-card-back">
+                                <a href="https://drive.google.com/file/d/14XuJTw83VcvB_qSnV-SwQQU8SdUjMz5N/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-700 transition-colors">
+                                    View Certificate
+                                </a>
+                                <ul class="text-xs text-slate-500 mt-2 space-y-1">
+                                    <li>Product Strategy & Lifecycle</li>
+                                    <li>Market Analysis & Go-to-Market</li>
+                                    <li>Agile Methodologies</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="education-flip-card scroll-animate interactive-shake" style="transition-delay: 150ms;">
+                        <div class="education-flip-card-inner">
+                            <div class="education-flip-card-front">
+                                <h3 class="font-bold text-xl text-slate-900">IBM</h3>
+                                <p class="text-slate-600 mt-1">Generative AI for Product Managers</p>
+                                <p class="text-sm text-slate-400 mt-1">Professional Certificate</p>
+                                <div class="hover-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg></div>
+                            </div>
+                            <div class="education-flip-card-back">
+                                <a href="https://drive.google.com/file/d/1RIIPZIWixg_bgfpc3gSzIrX3ww4PTohJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-700 transition-colors">
+                                    View Certificate
+                                </a>
+                                <ul class="text-xs text-slate-500 mt-2 space-y-1">
+                                    <li>LLM Fundamentals</li>
+                                    <li>Applying GenAI to Product Dev</li>
+                                    <li>AI Ethics & Governance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col justify-center scroll-animate" style="transition-delay: 300ms; height: 180px;">
+                        <h3 class="font-bold text-xl text-slate-900">LNM Institute of Information Technology</h3>
+                        <p class="text-slate-600 mt-1">Bachelor in Technology</p>
+                        <p class="text-sm text-slate-400 mt-1">Jaipur, RJ | 2016 - 2020</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="skills" class="py-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900 scroll-animate">Technical Specifications</h2>
+                    <p class="mt-2 text-lg text-slate-600 scroll-animate" style="transition-delay: 150ms;">My product management toolkit. Hover over an icon to see the details.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <div class="skill-card scroll-animate interactive-shake">
+                        <div class="skill-icon-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-sky-500"><path d="M2 7v10M6 7v10M10 7v10M14 7v10M18 7v10M22 7v10M2 12h20"/></svg>
+                            <h3 class="font-bold text-xl text-slate-900 mt-4">Product Management</h3>
+                            <div class="hover-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg></div>
+                        </div>
+                        <div class="skill-details">
+                            <ul class="space-y-2 text-slate-600">
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Product Strategy & Roadmap</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>AI/GenAI Product Strategy</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>JIRA & Confluence</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>SCRUM & Agile Methodologies</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-card scroll-animate interactive-shake" style="transition-delay: 150ms;">
+                        <div class="skill-icon-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-sky-500"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            <h3 class="font-bold text-xl text-slate-900 mt-4">Technical Knowledge</h3>
+                            <div class="hover-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg></div>
+                        </div>
+                        <div class="skill-details">
+                            <ul class="space-y-2 text-slate-600">
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>API Integration & Architecture</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>LLM, RAG, NLP & GenAI Concepts</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>MySQL & Data Analysis</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Wireframing & Prototyping</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-card scroll-animate interactive-shake" style="transition-delay: 300ms;">
+                        <div class="skill-icon-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-sky-500"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path><path d="M12 22v-2.31"></path><path d="M12 14a4 4 0 0 0-4 4h8a4 4 0 0 0-4-4Z"></path><path d="M12 14v-2"></path></svg>
+                            <h3 class="font-bold text-xl text-slate-900 mt-4">Core Concepts</h3>
+                            <div class="hover-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg></div>
+                        </div>
+                        <div class="skill-details">
+                            <ul class="space-y-2 text-slate-600">
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Complex Problem Solving</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>User Journey Mapping</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Market & Competitor Research</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Data-Driven Decision Making</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-card scroll-animate interactive-shake" style="transition-delay: 450ms;">
+                        <div class="skill-icon-container">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-sky-500"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <h3 class="font-bold text-xl text-slate-900 mt-4">Soft Skills</h3>
+                            <div class="hover-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg></div>
+                        </div>
+                        <div class="skill-details">
+                            <ul class="space-y-2 text-slate-600">
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Cross-Functional Collaboration</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Stakeholder Management</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Critical & Strategic Thinking</li>
+                                <li class="flex items-center justify-center"><span class="text-sky-500 mr-2">✓</span>Leadership & Influence</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="contact" class="py-12">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 scroll-animate">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-bold text-slate-900">Let's Build Something Great</h2>
+                        <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">I'm currently seeking new opportunities and would love to hear about your project. Feel free to reach out.</p>
+                        <div class="mt-8 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 flex-wrap">
+                            <a href="mailto:shaswatjsr97work@gmail.com?subject=Let's%20Connect!" class="flex items-center text-lg text-slate-700 hover:text-sky-600 transition-colors transform hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                Let's Connect!
+                            </a>
+                            <a href="https://www.linkedin.com/in/shaswat-sinha-52245612b/" target="_blank" rel="noopener noreferrer" class="flex items-center text-lg text-slate-700 hover:text-sky-600 transition-colors transform hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                LinkedIn Profile
+                            </a>
+                            <a href="tel:+91-8003569861" class="flex items-center text-lg text-slate-700 hover:text-sky-600 transition-colors transform hover:-translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                +91-8003569861
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-transparent mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">
+            <p>&copy; 2025 Shaswat Sinha. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="chatbot-toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <div id="chatbot-ui">
+        <div id="chatbot-header">
+            <img class="avatar" src="profile-image.jpg" alt="Shaswat's avatar" onerror="this.onerror=null;this.src='https://placehold.co/40x40/a0aec0/ffffff?text=SS';">
+            <div>
+                <h3 class="font-bold">Shaswat's AI Assistant</h3>
+                <p class="status">Online</p>
+            </div>
+        </div>
+        <div id="chatbot-messages">
+        </div>
+        <div id="chatbot-input-container">
+            <input type="text" id="chatbot-input" placeholder=" " required>
+            <label id="chatbot-placeholder" for="chatbot-input">Chat with Shaswat's Assistant</label>
+            <span id="enter-hint">Press Enter to Send</span>
+        </div>
+    </div>
+    <div class="chat-callout" id="chat-assistant-callout">
+        Chat with Shaswat's Assistant
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            const chatbotUI = document.getElementById('chatbot-ui');
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const inputField = document.getElementById('chatbot-input');
+            const inputContainer = document.getElementById('chatbot-input-container');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('#mobile-menu a, .glass-nav a');
+            const scrollElements = document.querySelectorAll('.scroll-animate');
+            const headline = document.getElementById('hero-headline');
+
+            mobileMenuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+            navLinks.forEach(link => { link.addEventListener('click', () => { if(link.getAttribute('href').startsWith('#')) { mobileMenu.classList.add('hidden'); } }); });
+
+            const elementObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        const metricNumbers = entry.target.querySelectorAll('.metric-number');
+                        metricNumbers.forEach(num => {
+                            if (num.dataset.isAnimating === 'true') return;
+                            num.dataset.isAnimating = 'true';
+                            const target = +num.getAttribute('data-target');
+                            const prefix = num.getAttribute('data-prefix') || '';
+                            const suffix = num.getAttribute('data-suffix') || '';
+                            const duration = 1000;
+                            const stepTime = 15;
+                            const steps = duration / stepTime;
+                            const increment = target / steps;
+                            let current = 0;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    clearInterval(timer);
+                                    num.innerText = prefix + target.toLocaleString() + suffix;
+                                } else {
+                                    num.innerText = prefix + Math.ceil(current).toLocaleString() + suffix;
+                                }
+                            }, stepTime);
+                        });
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            scrollElements.forEach(element => { elementObserver.observe(element); });
+            
+            const text = "Product Manager";
+            let i = 0;
+            function typeWriter() {
+                if (i < text.length) {
+                    headline.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            window.addEventListener('load', typeWriter);
+            
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.scrollY > 10) { header.classList.add('scrolled'); } 
+                else { header.classList.remove('scrolled'); }
+            });
+
+            const addMessage = (content, sender, isLoading = false) => {
+                const messageId = `message-${Date.now()}`;
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('chat-message', `${sender}-message`);
+                if (isLoading) {
+                    messageDiv.id = messageId;
+                    const contentDiv = document.createElement('div');
+                    contentDiv.classList.add('message-content');
+                    contentDiv.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+                    messageDiv.appendChild(contentDiv);
+                } else {
+                    const contentDiv = document.createElement('div');
+                    contentDiv.classList.add('message-content');
+                    if (sender === 'bot') {
+                        contentDiv.innerHTML = marked.parse(content);
+                    } else {
+                        contentDiv.textContent = content;
+                    }
+                    messageDiv.appendChild(contentDiv);
+                }
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                return messageId;
+            };
+            
+            const updateMessage = (messageId, newContent) => {
+                const messageToUpdate = document.getElementById(messageId);
+                if (messageToUpdate) {
+                    const contentDiv = messageToUpdate.querySelector('.message-content');
+                    if(contentDiv) {
+                       contentDiv.innerHTML = marked.parse(newContent);
+                    }
+                }
+            };
+
+            const handleSend = async () => {
+                const userInput = inputField.value.trim();
+                if (userInput === '') return;
+                addMessage(userInput, 'user');
+                inputField.value = '';
+                const loadingMessageId = addMessage('', 'bot', true);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                try {
+                    const response = await fetch('/.netlify/functions/gemini-chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: userInput }),
+                    });
+                    if (!response.ok) { throw new Error(`API error: ${response.statusText}`); }
+                    const data = await response.json();
+                    updateMessage(loadingMessageId, data.reply);
+                } catch (error) {
+                    console.error("Failed to get response:", error);
+                    updateMessage(loadingMessageId, "Sorry, I'm having trouble connecting right now.");
+                }
+            };
+
+            chatbotToggle.addEventListener('click', () => {
+                const isVisible = chatbotUI.classList.toggle('visible');
+                document.body.classList.toggle('chat-open', isVisible);
+                if (isVisible) {
+                    inputField.focus();
+                    if (messagesContainer.children.length === 0) {
+                        const welcomeMessage = "Hello! I'm Shaswat's AI Assistant, built to help you navigate his resume. To get started, you can ask me about:\n\n* His **Professional Experience** and key achievements.\n* His **Educational Background**, **Technical & Soft Skills**.\n* **Salary Expectaion**, **Relocation Queries**, **Notice Period**, Work Preference, etc.\n\nWhat would you like to explore?";
+                        setTimeout(() => addMessage(welcomeMessage, 'bot', false), 300);
+                    }
+                }
+            });
+            
+            inputField.addEventListener('focus', () => {
+                setTimeout(() => {
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 300);
+            });
+
+            inputContainer.addEventListener('click', (e) => {
+                 inputField.focus();
+            });
+
+            inputField.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleSend();
+                }
+            });
+
+            const callout = document.getElementById('chat-assistant-callout');
+            if (callout && chatbotToggle) {
+                setTimeout(() => {
+                  callout.classList.add('visible');
+                }, 1500);
+
+                setTimeout(() => {
+                  callout.classList.remove('visible');
+                }, 5000);
+
+                chatbotToggle.addEventListener('click', () => {
+                  callout.classList.remove('visible');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
